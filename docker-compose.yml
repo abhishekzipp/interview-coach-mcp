@@ -1,0 +1,10 @@
+services:
+  interview-coach:
+    build: .
+    env_file: .env
+    stdin_open: true
+    volumes:
+      - coach-db:/app/db
+
+volumes:
+  coach-db:

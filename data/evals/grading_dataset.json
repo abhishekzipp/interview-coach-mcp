@@ -1,0 +1,170 @@
+[
+  {
+    "topic_id": "dsa/binary-search",
+    "question": "How do you find the first index where a value is greater than or equal to a target in a sorted array?",
+    "answer": "Use lower bound binary search. Keep lo = 0 and hi = n. While lo < hi, take mid = lo + (hi - lo) / 2. If a[mid] < target, set lo = mid + 1, else set hi = mid. When the loop ends, lo is the first index with a[lo] >= target, or n if none exists. It runs in O(log n) time and O(1) space.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "dsa/graphs",
+    "question": "How would you find the shortest path in an unweighted graph?",
+    "answer": "I would use DFS from the source and keep track of visited nodes so I do not loop forever.",
+    "expected_min": 0,
+    "expected_max": 3
+  },
+  {
+    "topic_id": "dsa/dynamic-programming",
+    "question": "What makes a problem a good fit for dynamic programming?",
+    "answer": "It has overlapping subproblems, so you can cache results instead of computing them again. You can write it top down with memoization.",
+    "expected_min": 3,
+    "expected_max": 7
+  },
+  {
+    "topic_id": "dsa/hashing",
+    "question": "How do you find two numbers in an array that add up to a target in linear time?",
+    "answer": "Walk the array once with a hash map from value to index. For each number x, check if target - x is already in the map. If it is, return both indices. If not, store x. This is O(n) time and O(n) space, and it handles duplicates because you check before you insert.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "lld/solid-principles-say-these-while-designing",
+    "question": "Explain the Open/Closed Principle with an example.",
+    "answer": "Classes should be open for extension but closed for modification. For example, a payment service should not need a new if-else every time we add a payment method.",
+    "expected_min": 3,
+    "expected_max": 7
+  },
+  {
+    "topic_id": "lld/design-an-lru-cache",
+    "question": "How would you design an LRU cache with O(1) get and put?",
+    "answer": "Store the items in an array and when the cache is full, sort by access time and remove the oldest one.",
+    "expected_min": 0,
+    "expected_max": 3
+  },
+  {
+    "topic_id": "lld/design-a-parking-lot",
+    "question": "What are the main classes in a parking lot design, and how do they interact?",
+    "answer": "ParkingLot has many Levels, and each Level has many ParkingSpots. A spot has a type such as compact, large or bike, and a vehicle fits a spot by size. An EntryGate issues a Ticket with the spot and entry time. An ExitGate uses a PricingStrategy to compute the fee, so pricing can change without touching the lot. A SpotAllocationStrategy picks the spot, for example the nearest free one. Spot assignment must be thread safe so two cars never get the same spot.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "ml/overfitting-the-bias-variance-tradeoff",
+    "question": "What is the bias-variance tradeoff?",
+    "answer": "Bias is error from a model that is too simple, so it underfits. Variance is error from a model that is too sensitive to the training data, so it overfits. Making a model more complex lowers bias but raises variance. You look for the complexity where validation error is lowest, and you can reduce variance with more data, regularization or ensembles.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "ml/regularization-the-cure-for-overfitting",
+    "question": "What is the difference between L1 and L2 regularization?",
+    "answer": "Both add a penalty to the loss to stop overfitting.",
+    "expected_min": 1,
+    "expected_max": 4
+  },
+  {
+    "topic_id": "ml/evaluation-metrics-measuring-good-honestly",
+    "question": "Why is accuracy a bad metric for a fraud detection model?",
+    "answer": "Accuracy is the best metric because it tells you the percentage of correct predictions, so a model with 99 percent accuracy is excellent.",
+    "expected_min": 0,
+    "expected_max": 2
+  },
+  {
+    "topic_id": "deep_learning/backpropagation",
+    "question": "How does backpropagation compute gradients?",
+    "answer": "It applies the chain rule from the loss backwards through the network. Each layer receives the gradient of the loss with respect to its output, multiplies by its local derivative to get the gradient for its weights and for its input, and passes the input gradient to the layer before. Values saved in the forward pass are reused, so one backward pass costs about the same as one forward pass.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "deep_learning/activation-functions",
+    "question": "Why do neural networks need non-linear activation functions?",
+    "answer": "Without them, stacked layers collapse into one linear function, so depth adds nothing. ReLU is a common choice.",
+    "expected_min": 4,
+    "expected_max": 8
+  },
+  {
+    "topic_id": "deep_learning/optimizers",
+    "question": "How does Adam differ from plain SGD?",
+    "answer": "Adam is just SGD with a bigger learning rate.",
+    "expected_min": 0,
+    "expected_max": 2
+  },
+  {
+    "topic_id": "transformers/scaled-dot-product-attention",
+    "question": "Why is the dot product divided by the square root of d_k in attention?",
+    "answer": "With large d_k, the dot products of query and key vectors grow large in magnitude, because the variance of the sum grows with d_k. Large values push softmax into regions where one weight is near 1 and the rest near 0, so the gradients become tiny. Dividing by the square root of d_k keeps the variance near 1 and softmax stays in a range where it learns well.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "transformers/multi-head-attention",
+    "question": "Why use multiple attention heads instead of one?",
+    "answer": "Each head can focus on a different kind of relationship between tokens.",
+    "expected_min": 3,
+    "expected_max": 6
+  },
+  {
+    "topic_id": "transformers/positional-encoding",
+    "question": "Why do Transformers need positional encoding?",
+    "answer": "Because the model processes tokens one by one in order, and positional encoding makes that faster.",
+    "expected_min": 0,
+    "expected_max": 2
+  },
+  {
+    "topic_id": "llms/lora-and-peft",
+    "question": "How does LoRA reduce the cost of fine-tuning?",
+    "answer": "LoRA freezes the pretrained weights and learns a low-rank update for selected weight matrices, written as W + BA where B and A have a small rank r. Only A and B are trained, which is often under 1 percent of the parameters, so memory for gradients and optimizer state drops sharply. After training, BA can be merged into W, so inference has no extra latency.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "llms/rlhf-and-dpo",
+    "question": "What is the difference between RLHF and DPO?",
+    "answer": "RLHF trains a reward model on human preferences. DPO is a newer method that also uses preferences.",
+    "expected_min": 2,
+    "expected_max": 5
+  },
+  {
+    "topic_id": "llms/quantization",
+    "question": "What does quantization do to a model?",
+    "answer": "Quantization removes layers from the model so it becomes smaller.",
+    "expected_min": 0,
+    "expected_max": 2
+  },
+  {
+    "topic_id": "nlp_rag/why-chunking-decides-everything",
+    "question": "Why does chunk size matter so much in RAG?",
+    "answer": "Chunks that are too large mix several ideas, so the embedding is a blurry average and retrieval gets less precise, and they waste context. Chunks that are too small lose the surrounding context, so a retrieved piece may not hold enough to answer. The chunk is the unit of retrieval, so if the answer is split badly, no retriever or reranker can recover it.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "nlp_rag/hybrid-search-and-query-transformation",
+    "question": "Why combine keyword search and vector search?",
+    "answer": "Keyword search is better for exact terms like error codes.",
+    "expected_min": 2,
+    "expected_max": 5
+  },
+  {
+    "topic_id": "nlp_rag/reranking",
+    "question": "What does a reranker do in a RAG pipeline?",
+    "answer": "The reranker generates the final answer from the documents.",
+    "expected_min": 0,
+    "expected_max": 2
+  },
+  {
+    "topic_id": "llm_evals/llm-as-a-judge",
+    "question": "What are the main risks of using an LLM as a judge, and how do you reduce them?",
+    "answer": "Judges show position bias, verbosity bias and self-preference for outputs from their own model family. To reduce this, swap the order in pairwise tests, use a clear rubric with examples, ask for a reason before the score, prefer binary or small scales, and check the judge against a set of human labels before trusting it.",
+    "expected_min": 7,
+    "expected_max": 10
+  },
+  {
+    "topic_id": "llm_evals/offline-vs-online-evals",
+    "question": "What is the difference between offline and online evaluation?",
+    "answer": "Offline evals run before release on a fixed dataset. Online evals happen in production.",
+    "expected_min": 3,
+    "expected_max": 6
+  }
+]
